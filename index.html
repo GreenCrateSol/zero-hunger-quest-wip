@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Zero Hunger Quest</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JQHJZS68ZD"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-JQHJZS68ZD');
+  </script>
+</head>
+<body>
+
+<main>
+
+  <!-- SPLASH 1: SFG Technologies -->
+  <section id="splash1" class="screen active">
+    <div class="splash-glow"></div>
+    <div class="splash-content">
+      <p class="splash-label" data-testid="text-splash-sfg-label">Created by</p>
+      <div class="splash-logo-ring splash-logo-ring-big">
+        <img src="images/sfg-logo.png" alt="SFG Technologies" class="splash-logo-img splash-logo-img-big" />
+      </div>
+    </div>
+  </section>
+
+  <!-- TITLE / LANDING -->
+  <section id="landing" class="screen">
+    <div class="landing-hero">
+      <img src="images/logo.png?v=2" alt="Zero Hunger Quest" class="hero-logo hero-logo-bigger" data-testid="img-logo-hero" />
+      <p class="landing-subtitle" data-testid="text-welcome">Be Inspired...Win Prizes</p>
+      <div class="sfg-presented-badge" data-testid="badge-sfg-presented">
+        <img src="images/sfg-logo.png" alt="SFG Technologies" class="sfg-badge-logo" />
+        <span>Presented by SFG Technologies</span>
+      </div>
+    </div>
+    <div class="african-btn-wrap">
+      <button class="african-btn" onclick="startGame()" data-testid="button-start">
+        <span class="african-btn-shadow primary"></span>
+        <span class="african-btn-face primary">START QUEST</span>
+      </button>
+    </div>
+    <div class="african-btn-wrap">
+      <button class="african-btn" onclick="resetAboutVideo(); showScreen('about')" data-testid="nav-about">
+        <span class="african-btn-shadow secondary"></span>
+        <span class="african-btn-face secondary">ABOUT US</span>
+      </button>
+    </div>
+    <button class="music-toggle-btn" id="musicToggle" onclick="toggleMusic()" data-testid="button-music-toggle">Music On</button>
+  </section>
+
+  <!-- LEVEL SELECT -->
+  <section id="levelSelect" class="screen">
+    <button class="back-link-light" onclick="showScreen('landing')" data-testid="button-back-home-levels">&larr; Back to Home</button>
+    <h2 class="levels-title" data-testid="text-levels-title">Choose Your Level</h2>
+    <p class="levels-subtitle">Complete each level to unlock the next</p>
+    <div id="levelList" class="levels-grid"></div>
+  </section>
+
+  <!-- INTRO VIDEO: Meet Your Host -->
+  <section id="introVideo" class="screen">
+    <button class="back-link-light" onclick="stopAllMedia(); showScreen('landing')" data-testid="button-back-home-intro">&larr; Back to Home</button>
+    <h2 class="intro-title" data-testid="text-intro-title">Meet Your Hosts</h2>
+    <div class="host-panel">
+      <div class="host-panel-header">
+        <div class="host-panel-icon">&#9654;</div>
+        <h3>Host Panel</h3>
+      </div>
+      <div class="about-video-container" data-testid="video-intro-container" style="border-color: rgba(47,158,68,0.4);">
+        <video id="introVideo_player" src="intro-video-v2.mp4" preload="auto" autoplay muted playsinline class="about-video-player" data-testid="video-intro-player" style="min-height:240px; background:#000;"></video>
+        <div class="video-watermark-overlay"></div>
+        <button class="unmute-overlay" id="unmuteIntroBtn" onclick="unmuteIntroVideo()" data-testid="button-unmute-intro-video">
+          <div class="unmute-inner">
+            <div class="unmute-circle">&#128266;</div>
+            <span class="unmute-text">Tap to Listen</span>
+          </div>
+        </button>
+      </div>
+      <div class="host-message">
+        <p data-testid="text-host-message">"We are your hosts Ayanda and Ntobeko and we will guide you through this exciting journey to become a changemaker..."</p>
+      </div>
+    </div>
+    <div class="african-btn-wrap">
+      <button class="african-btn" onclick="skipIntroVideo()" data-testid="button-continue-intro">
+        <span class="african-btn-shadow primary"></span>
+        <span class="african-btn-face primary">CONTINUE</span>
+      </button>
+    </div>
+    <div class="african-btn-wrap">
+      <button class="african-btn" onclick="skipIntroVideo()" data-testid="button-skip-intro">
+        <span class="african-btn-shadow skip"></span>
+        <span class="african-btn-face skip">SKIP VIDEO</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- WIREFRAME 3: Rules & Scoring Video -->
+  <section id="rulesVideo" class="screen">
+    <button class="back-link-light" onclick="stopAllMedia(); showScreen('landing')" data-testid="button-back-home-rules">&larr; Back to Home</button>
+    <h2 class="rules-title" data-testid="text-rules-title">How to Play</h2>
+
+    <div class="rules-panel" data-testid="panel-rules">
+      <div class="rules-panel-header">
+        <div class="rules-panel-icon">&#128203;</div>
+        <h3>Rules &amp; Scoring Panel</h3>
+      </div>
+      <div class="about-video-container" data-testid="video-rules-container" style="border-color: rgba(47,158,68,0.4);">
+        <video id="rulesVideo_player" src="rules-scoring-v2.mp4" preload="auto" autoplay muted playsinline class="about-video-player" data-testid="video-rules-player" style="min-height:180px; background:#000;"></video>
+        <div class="video-watermark-overlay"></div>
+        <button class="unmute-overlay" id="unmuteRulesBtn" onclick="unmuteRulesVideo()" data-testid="button-unmute-rules">
+          <div class="unmute-inner">
+            <div class="unmute-circle">&#128266;</div>
+            <span class="unmute-text">Tap to Listen</span>
+          </div>
+        </button>
+        <p class="about-video-label">Rules &amp; Scoring Explanation</p>
+      </div>
+      <div class="quick-rules-box">
+        <p class="quick-rules-label" data-testid="text-quick-rules-label">QUICK RULES:</p>
+        <ul class="quick-rules-list">
+          <li data-testid="text-rule-0">Answer all questions to build your score</li>
+          <li data-testid="text-rule-1">+10 points for each correct answer</li>
+          <li data-testid="text-rule-2">-15 points for each wrong answer (retry allowed)</li>
+          <li data-testid="text-rule-3">Your % score determines prize draw entries</li>
+          <li data-testid="text-rule-4">Higher score = more entries into the monthly draw!</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="african-btn-wrap">
+      <button class="african-btn" onclick="skipRulesVideo()" data-testid="button-start-game">
+        <span class="african-btn-shadow primary"></span>
+        <span class="african-btn-face primary">START GAME</span>
+      </button>
+    </div>
+    <div class="african-btn-wrap">
+      <button class="african-btn" onclick="skipRulesVideo()" data-testid="button-skip-video">
+        <span class="african-btn-shadow skip"></span>
+        <span class="african-btn-face skip">SKIP VIDEO</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- LEVEL INTRO -->
+  <section id="levelIntro" class="screen">
+    <div class="level-intro-content">
+      <div class="level-intro-badge"><span id="levelIntroNum">Level 1</span></div>
+      <h2 class="level-intro-title" id="levelIntroTitle" data-testid="text-level-intro-title">Understanding Hunger</h2>
+      <div class="level-intro-narration-box">
+        <p id="levelIntroNarration" data-testid="text-level-intro-narration"></p>
+      </div>
+      <div id="levelIntroVideoWrap" class="about-video-container" style="border-color: rgba(47,158,68,0.4); display:none;">
+        <video id="levelIntroVideo" playsinline preload="auto" class="about-video-player" data-testid="video-level-intro" style="min-height:160px; background:#000;"></video>
+        <div class="video-watermark-overlay"></div>
+        <button class="unmute-overlay" id="unmuteLevelIntroBtn" onclick="unmuteLevelIntroVideo()" data-testid="button-unmute-level-intro">
+          <div class="unmute-inner">
+            <div class="unmute-circle">&#128266;</div>
+            <span class="unmute-text">Tap to Listen</span>
+          </div>
+        </button>
+      </div>
+      <div class="african-btn-wrap">
+        <button class="african-btn" onclick="startLevelFromIntro()" data-testid="button-start-level">
+          <span class="african-btn-shadow primary"></span>
+          <span class="african-btn-face primary">START LEVEL</span>
+        </button>
+      </div>
+      <div class="african-btn-wrap">
+        <button class="african-btn" onclick="skipLevelIntro()" data-testid="button-skip-level-intro">
+          <span class="african-btn-shadow skip"></span>
+          <span class="african-btn-face skip">SKIP</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Correct Answer Video Screen -->
+  <section id="correctVideoScreen" class="screen">
+    <div class="video-feedback-screen">
+      <div class="feedback-badge correct-badge">
+        <span>&#10003;</span> Correct!
+      </div>
+      <p class="feedback-sub">+10 points earned</p>
+      <div class="about-video-container" style="border-color: rgba(102,187,106,0.4);" data-testid="panel-correct-video">
+        <video id="correctVideo_player" src="correct-answer-v2.mp4" playsinline preload="auto" class="about-video-player" data-testid="video-correct-player" style="background:#000;"></video>
+        <div class="video-watermark-overlay"></div>
+        <p class="about-video-label" style="color:rgba(102,187,106,0.7);">Well done! Moving to results...</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Wrong Answer Video Screen -->
+  <section id="wrongVideoScreen" class="screen">
+    <div class="video-feedback-screen">
+      <div class="feedback-badge wrong-badge">
+        <span>&times;</span> Not Quite!
+      </div>
+      <p class="feedback-sub">-15 points</p>
+      <div class="about-video-container" style="border-color: rgba(239,83,80,0.4);" data-testid="panel-wrong-video">
+        <video id="wrongVideo_player" src="wrong-answer-v2.mp4" playsinline preload="auto" class="about-video-player" data-testid="video-wrong-player" style="background:#000;"></video>
+        <div class="video-watermark-overlay"></div>
+        <p class="about-video-label" style="color:rgba(239,83,80,0.7);">Don't give up! Try again...</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WIREFRAME 4: Question Screen -->
+  <section id="question1" class="screen">
+    <button class="back-link-light" onclick="showScreen('landing')" data-testid="button-back-home-q1">&larr; Back to Home</button>
+
+    <div class="q-header">
+      <div class="q-counter-badge" id="qCounter" data-testid="text-q-counter">Level 1 of 10</div>
+      <div class="q-score-badge" id="currentScore" data-testid="text-current-score">100 pts</div>
+    </div>
+
+    <div class="about-video-container qvideo-container" data-testid="panel-host-video" style="border-color: rgba(47,158,68,0.4); margin-bottom:0.75rem;">
+      <video id="questionVideo" playsinline preload="auto" class="about-video-player" data-testid="video-question-player" style="min-height:160px; background:#000;"></video>
+      <div class="video-watermark-overlay"></div>
+      <button class="unmute-overlay" id="unmuteQVideoBtn" onclick="unmuteQuestionVideo()" data-testid="button-unmute-question-video">
+        <div class="unmute-inner">
+          <div class="unmute-circle">&#128266;</div>
+          <span class="unmute-text">Tap to Listen</span>
+        </div>
+      </button>
+    </div>
+
+    <div id="questionTextBlock" class="q-text-box" style="display:none;">
+      <p id="questionText" data-testid="text-question"></p>
+    </div>
+
+    <div id="videoWaitingMsg" class="video-waiting-msg">
+      <div class="video-waiting-pill">
+        <div class="audio-bars">
+          <div class="audio-bar"></div>
+          <div class="audio-bar"></div>
+          <div class="audio-bar"></div>
+        </div>
+        <span>Listen to your host...</span>
+      </div>
+    </div>
+
+    <div id="questionContent">
+    <div id="optionsContainer" class="q-options"></div>
+
+    <div class="q-action-buttons" id="actionBtns" style="display:none;">
+      <button class="q-action-btn" data-testid="button-lifeline" id="btnLifeline" onclick="showHint()">
+        <span class="q-action-shadow"></span>
+        <span class="q-action-face" id="lifeline-face">&#128161; Ask for Help</span>
+      </button>
+      <button class="q-action-btn" data-testid="button-info-panel" onclick="showInfoPanel()">
+        <span class="q-action-shadow"></span>
+        <span class="q-action-face">&#128218; Info Panel</span>
+      </button>
+    </div>
+
+    <div style="text-align:center;margin-bottom:0.75rem;">
+      <button class="skip-narration-btn" id="skipNarrationBtn" onclick="skipNarration()" data-testid="button-skip-narration" style="display:none;">&#9193; Skip Narration</button>
+    </div>
+
+    <!-- Hint Popup -->
+    <div class="popup-overlay" id="hintPopup" data-testid="popup-hint">
+      <div class="popup-card popup-hint">
+        <div class="popup-header">
+          <div class="popup-icon hint-icon">&#128161;</div>
+          <h3 class="popup-title hint-title">Hint</h3>
+          <button class="popup-close" onclick="closeHint()" data-testid="button-close-hint">&times;</button>
+        </div>
+        <p class="popup-body" id="hintText"></p>
+        <button class="popup-btn hint-btn" onclick="closeHint()" data-testid="button-got-it-hint">GOT IT</button>
+      </div>
+    </div>
+
+    <!-- Info Panel Popup -->
+    <div class="popup-overlay" id="infoPopup" data-testid="popup-info">
+      <div class="popup-card popup-info">
+        <div class="popup-header">
+          <div class="popup-icon info-icon">&#128218;</div>
+          <h3 class="popup-title info-title" id="infoTitle">Info</h3>
+          <button class="popup-close" onclick="closeInfo()" data-testid="button-close-info">&times;</button>
+        </div>
+        <p class="popup-label">DID YOU KNOW?</p>
+        <ul class="popup-facts" id="infoFacts"></ul>
+        <button class="popup-btn info-btn" onclick="closeInfo()" data-testid="button-close-info-panel">CLOSE</button>
+      </div>
+    </div>
+
+    <p id="feedback" data-testid="text-feedback"></p>
+
+    <div class="african-btn-wrap">
+      <button class="african-btn" id="submitBtn" onclick="submitAnswer()" data-testid="button-submit-answer" disabled>
+        <span class="african-btn-shadow primary"></span>
+        <span class="african-btn-face primary">SUBMIT ANSWER</span>
+      </button>
+    </div>
+    </div><!-- end questionContent -->
+  </section>
+
+  <!-- INSIGHT SCREEN -->
+  <section id="insightScreen" class="screen">
+    <div class="insight-content">
+      <div class="insight-badge-top">&#128218; Quick Insight</div>
+      <p class="insight-not-scored">THIS IS NOT SCORED</p>
+      <div class="insight-box">
+        <p class="insight-question" id="insightQuestionText" data-testid="text-insight-question"></p>
+        <div id="insightForm">
+          <div class="insight-buttons">
+            <button class="insight-btn" id="insight-1" onclick="selectInsight(1)" data-testid="button-insight-1">1</button>
+            <button class="insight-btn" id="insight-2" onclick="selectInsight(2)" data-testid="button-insight-2">2</button>
+            <button class="insight-btn active" id="insight-3" onclick="selectInsight(3)" data-testid="button-insight-3">3</button>
+            <button class="insight-btn" id="insight-4" onclick="selectInsight(4)" data-testid="button-insight-4">4</button>
+            <button class="insight-btn" id="insight-5" onclick="selectInsight(5)" data-testid="button-insight-5">5</button>
+          </div>
+          <div class="insight-labels">
+            <span>Strongly Disagree</span>
+            <span>Strongly Agree</span>
+          </div>
+          <p class="insight-current-label" id="insightLabel" data-testid="text-insight-label">Neutral</p>
+          <div class="african-btn-wrap">
+            <button class="african-btn" onclick="submitInsight()" data-testid="button-submit-insight">
+              <span class="african-btn-shadow primary"></span>
+              <span class="african-btn-face primary">CONTINUE</span>
+            </button>
+          </div>
+        </div>
+        <div id="insightThanks" style="display:none;">
+          <p class="insight-thanks">Thanks for sharing!</p>
+          <p class="insight-loading">Loading next level...</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MINI GAME (Veggie Heroes) -->
+  <section id="miniGameScreen" class="screen">
+    <div class="minigame-content">
+      <div class="minigame-header">
+        <div class="minigame-score-row">
+          <div class="minigame-score-badge" id="miniGameScore" data-testid="text-minigame-score">0 pts</div>
+        </div>
+        <div class="minigame-badge">Bonus Round</div>
+        <h2 class="minigame-title">Veggie Heroes</h2>
+        <p class="minigame-sub">Build the Best Plate to earn bonus points!</p>
+      </div>
+      <div class="minigame-frame-wrap">
+        <iframe id="miniGameFrame" src="" class="minigame-iframe" allow="autoplay" data-testid="iframe-veggie-heroes"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCORE -->
+  <section id="scoreScreen" class="screen">
+    <button class="back-link-light" onclick="resetGame()" data-testid="button-back-home-score">&larr; Back to Home</button>
+    <h2 class="result-title" data-testid="text-result-title">Your Score</h2>
+    <div class="score-result-card">
+      <p id="scoreText" data-testid="text-final-score"></p>
+      <p id="percentText" data-testid="text-percent"></p>
+    </div>
+
+    <div class="draw-entries-panel" data-testid="panel-draw-entries">
+      <p class="draw-entries-label">Monthly Prize Draw</p>
+      <p class="draw-entries-value" id="drawEntriesText" data-testid="text-draw-entries"></p>
+      <p class="draw-entries-sub">into this month's prize draw</p>
+    </div>
+
+    <div class="african-btn-wrap">
+      <button class="african-btn" onclick="submitEntry()" data-testid="button-submit-entry">
+        <span class="african-btn-shadow primary"></span>
+        <span class="african-btn-face primary">SUBMIT MY ENTRY</span>
+      </button>
+    </div>
+
+    <h3 class="share-heading" data-testid="text-share-heading">Share with Friends</h3>
+    <div class="share-grid" id="shareGrid">
+      <a class="share-btn share-whatsapp" href="#" target="_blank" data-testid="link-share-whatsapp">WhatsApp</a>
+      <a class="share-btn share-facebook" href="#" target="_blank" data-testid="link-share-facebook">Facebook</a>
+      <a class="share-btn share-tiktok" href="#" target="_blank" data-testid="link-share-tiktok">TikTok</a>
+      <a class="share-btn share-instagram" href="#" target="_blank" data-testid="link-share-instagram">Instagram</a>
+      <a class="share-btn share-x" href="#" target="_blank" data-testid="link-share-x">X</a>
+      <a class="share-btn share-email" href="#" data-testid="link-share-email">Email</a>
+    </div>
+
+    <div class="african-btn-wrap">
+      <button class="african-btn" onclick="resetGame()" data-testid="button-play-again">
+        <span class="african-btn-shadow secondary"></span>
+        <span class="african-btn-face secondary">PLAY AGAIN</span>
+      </button>
+    </div>
+
+    <div class="african-btn-wrap">
+      <button class="african-btn" onclick="openRating()" data-testid="button-rate-game">
+        <span class="african-btn-shadow secondary"></span>
+        <span class="african-btn-face secondary">RATE THE GAME</span>
+      </button>
+    </div>
+  </section>
+
+  <div id="ratingModal" class="rating-modal-overlay" style="display:none" onclick="closeRating()" data-testid="modal-rating-overlay">
+    <div class="rating-modal" onclick="event.stopPropagation()" data-testid="modal-rating">
+      <div id="ratingForm">
+        <h3 class="rating-title">Rate This Game</h3>
+        <p class="rating-subtitle">How did you enjoy Zero Hunger Quest?</p>
+        <div class="rating-stars" id="ratingStars" data-testid="rating-stars">
+          <button class="star-btn" onclick="selectStar(1)" onmouseenter="hoverStar(1)" onmouseleave="hoverStar(0)" data-testid="button-star-1"><svg class="star-icon" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+          <button class="star-btn" onclick="selectStar(2)" onmouseenter="hoverStar(2)" onmouseleave="hoverStar(0)" data-testid="button-star-2"><svg class="star-icon" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+          <button class="star-btn" onclick="selectStar(3)" onmouseenter="hoverStar(3)" onmouseleave="hoverStar(0)" data-testid="button-star-3"><svg class="star-icon" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+          <button class="star-btn" onclick="selectStar(4)" onmouseenter="hoverStar(4)" onmouseleave="hoverStar(0)" data-testid="button-star-4"><svg class="star-icon" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+          <button class="star-btn" onclick="selectStar(5)" onmouseenter="hoverStar(5)" onmouseleave="hoverStar(0)" data-testid="button-star-5"><svg class="star-icon" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+        </div>
+        <p class="rating-label" id="ratingLabel" data-testid="text-rating-label"></p>
+        <div class="african-btn-wrap">
+          <button class="african-btn" id="submitRatingBtn" onclick="submitRating()" style="opacity:0.5; pointer-events:none" data-testid="button-submit-rating">
+            <span class="african-btn-shadow"></span>
+            <span class="african-btn-face">SUBMIT RATING</span>
+          </button>
+        </div>
+      </div>
+      <div id="ratingThanks" style="display:none">
+        <div class="rating-stars-small" id="ratingStarsResult"></div>
+        <h3 class="rating-thanks" data-testid="text-rating-thanks">Thank You!</h3>
+        <p class="rating-noted" id="ratingNotedText"></p>
+        <div class="african-btn-wrap">
+          <button class="african-btn" onclick="closeRating()" data-testid="button-close-rating">
+            <span class="african-btn-shadow secondary"></span>
+            <span class="african-btn-face secondary">CLOSE</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT US -->
+  <section id="about" class="screen">
+    <button class="back-link" onclick="showScreen('landing')" data-testid="button-back-home-about">&larr; Back to Home</button>
+    <h2 data-testid="text-about-heading">About Us</h2>
+    <div class="about-video-container" data-testid="video-about">
+      <video id="aboutVideo" src="about-us-draft-v2.mp4" preload="auto" autoplay muted playsinline class="about-video-player" data-testid="video-about-player"></video>
+      <div class="video-watermark-overlay"></div>
+      <button class="unmute-overlay" id="unmuteBtn" onclick="unmuteAboutVideo()" data-testid="button-unmute-video">
+        <div class="unmute-inner">
+          <div class="unmute-circle">&#128266;</div>
+          <span class="unmute-text">Tap to Listen</span>
+        </div>
+      </button>
+      <p class="about-video-label">About Us &mdash; Draft Preview</p>
+    </div>
+
+    <p class="collaborators-heading promoters-heading">Project Promoters</p>
+    <div class="collaborators-grid">
+
+      <div class="collab-card" data-testid="card-collaborator-gcs">
+        <div class="collab-accent" style="background:#0d6efd"></div>
+        <div class="collab-body">
+          <div class="collab-header">
+            <div style="display:flex;align-items:center;gap:0.5rem;">
+              <img src="images/gcs-logo.png" alt="GCS INOV8" style="height:2rem;border-radius:4px;background:#fff;padding:2px;" />
+              <p class="collab-name">GCS INOV8</p>
+            </div>
+            <span class="collab-badge collab-badge-coming" data-testid="badge-coming-gcs">COMING SOON</span>
+          </div>
+          <div class="collab-prize-box">
+            <p class="collab-prize-label">February 2026 Prize</p>
+            <p class="collab-prize-value">Win 1 of 5 One-Year StudyAweh AI Subscriptions</p>
+          </div>
+          <div class="collab-actions">
+            <span class="collab-play-btn collab-play-disabled" data-testid="link-play-game-gcs">Play Game</span>
+            <a href="https://www.greencrate.co.za" target="_blank" class="collab-website-btn" style="border-color:#0d6efd;color:#0d6efd" data-testid="link-website-gcs">Visit Website</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="collab-card" data-testid="card-collaborator-0">
+        <div class="collab-accent" style="background:#2f9e44"></div>
+        <div class="collab-body">
+          <div class="collab-header">
+            <p class="collab-name">Gauteng Dept of Agriculture</p>
+            <span class="collab-badge collab-badge-coming" data-testid="badge-coming-0">COMING SOON</span>
+          </div>
+          <div class="collab-prize-box">
+            <p class="collab-prize-label">February 2026 Prize</p>
+            <p class="collab-prize-value">Win a Seed Starter Kit</p>
+          </div>
+          <div class="collab-actions">
+            <span class="collab-play-btn collab-play-disabled" data-testid="link-play-game-0">Play Game</span>
+            <a href="https://www.gauteng.gov.za" target="_blank" class="collab-website-btn" style="border-color:#2f9e44;color:#2f9e44" data-testid="link-website-0">Visit Website</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="collab-card" data-testid="card-collaborator-1">
+        <div class="collab-accent" style="background:#1877f2"></div>
+        <div class="collab-body">
+          <div class="collab-header">
+            <p class="collab-name">Dept of Social Development EC</p>
+            <span class="collab-badge collab-badge-coming" data-testid="badge-coming-1">COMING SOON</span>
+          </div>
+          <div class="collab-prize-box">
+            <p class="collab-prize-label">February 2026 Prize</p>
+            <p class="collab-prize-value">Win a Food Hamper</p>
+          </div>
+          <div class="collab-actions">
+            <span class="collab-play-btn collab-play-disabled" data-testid="link-play-game-1">Play Game</span>
+            <a href="https://www.dsd.gov.za" target="_blank" class="collab-website-btn" style="border-color:#1877f2;color:#1877f2" data-testid="link-website-1">Visit Website</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="collab-card" data-testid="card-collaborator-2">
+        <div class="collab-accent" style="background:#e67700"></div>
+        <div class="collab-body">
+          <div class="collab-header">
+            <p class="collab-name">Siyoyisile Indlala Community Farm</p>
+            <span class="collab-badge collab-badge-coming" data-testid="badge-coming-2">COMING SOON</span>
+          </div>
+          <div class="collab-prize-box">
+            <p class="collab-prize-label">February 2026 Prize</p>
+            <p class="collab-prize-value">Win a Garden Toolkit</p>
+          </div>
+          <div class="collab-actions">
+            <span class="collab-play-btn collab-play-disabled" data-testid="link-play-game-2">Play Game</span>
+            <a href="#" target="_blank" class="collab-website-btn" style="border-color:#e67700;color:#e67700" data-testid="link-website-2">Visit Website</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="collab-card" data-testid="card-collaborator-3">
+        <div class="collab-accent" style="background:#c2255c"></div>
+        <div class="collab-body">
+          <div class="collab-header">
+            <p class="collab-name">HART</p>
+            <span class="collab-badge collab-badge-coming" data-testid="badge-coming-3">COMING SOON</span>
+          </div>
+          <div class="collab-prize-box">
+            <p class="collab-prize-label">February 2026 Prize</p>
+            <p class="collab-prize-value">Win a Nutrition Guide</p>
+          </div>
+          <div class="collab-actions">
+            <span class="collab-play-btn collab-play-disabled" data-testid="link-play-game-3">Play Game</span>
+            <a href="#" target="_blank" class="collab-website-btn" style="border-color:#c2255c;color:#c2255c" data-testid="link-website-3">Visit Website</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
